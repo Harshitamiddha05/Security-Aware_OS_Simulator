@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security-Aware OS Simulator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="title">
+      <div class="logo"></div>
+      <div>
+        <h1>Security-Aware OS Simulator</h1>
+        <div class="sub">Scheduling · Paging · Trust & ACL · Visual Analytics</div>
+      </div>
+      <div style="margin-left:auto" class="badge">Interactive</div>
+    </div>
+  </header>
+
+  <section class="config">
+    <div class="card">
+      <h2>Simulation Settings</h2>
+      <form id="sim-form">
+        <div class="row">
+          <label>Scheduler</label>
+          <select name="scheduler">
+            <option value="round_robin">Round Robin</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Quantum</label>
+          <input type="number" name="quantum" value="3" min="1" />
+        </div>
+        <div class="row">
+          <label>Paging Policy</label>
+          <select name="paging_policy">
+            <option value="lru">LRU</option>
+            <option value="clock">Clock</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Frames</label>
+          <input type="number" name="num_frames" value="6" min="1" />
+        </div>
+        <div class="row">
+          <label>Page Size</label>
+          <input type="number" name="page_size" value="4096" min="256" step="256" />
+        </div>
+        <div class="row">
+          <label>Seed</label>
+          <input type="number" name="seed" />
+        </div>
+        <div class="row">
+          <label>Processes (JSON)</label>
+          <textarea name="processes" rows="8">[
+  {"pid":"P1","burst_time":7,"priority":2,"arrival_time":0,"trust":2,"acl":["cpu","mem"]},
+  {"pid":"P2","burst_time":4,"priority":1,"arrival_time":1,"trust":1,"acl":["cpu"]},
+  {"pid":"P3","burst_time":9,"priority":3,"arrival_time":2,"trust":3,"acl":["cpu","mem"]}
+]</textarea>
+        </div>
+        <button type="submit">Run Simulation</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="results" class="results hidden">
+    <div class="card">
+      <h2>Results</h2>
+      <div id="stats"></div>
+      <div class="viz">
+        <div>
+          <h3>Gantt Chart</h3>
+          <img id="gantt" alt="Gantt chart" />
+        </div>
+        <div>
+          <h3>Memory Map</h3>
+          <img id="memmap" alt="Memory map" />
+        </div>
+      </div>
+      <div class="logs">
+        <h3>Logs</h3>
+        <pre id="logs"></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Built for learning. <a href="https://flask.palletsprojects.com/">Flask</a> · <a href="https://matplotlib.org/">matplotlib</a></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
